@@ -1,0 +1,33 @@
+{
+  "name": "nextjs-make",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:client": "npx esbuild client.js --bundle --outfile=client.bundle.js --format=esm --platform=browser --loader:.js=jsx --jsx=automatic",
+    "start:rsc": "nodemon --loader ./babel-loader.mjs server/rsc.js",
+    "start:ssr": "nodemon --loader ./babel-loader.mjs server/ssr.js",
+    "start": "npm run build:client && nodemon --loader ./babel-loader.mjs server/rsc.js & nodemon --loader ./babel-loader.mjs server/ssr.js",
+    "dev": "npm run build:client && nodemon --loader ./babel-loader.mjs server/rsc.js & nodemon --loader ./babel-loader.mjs server/ssr.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "escape-html": "^1.0.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sanitize-filename": "^1.6.4"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.28.6",
+    "@babel/core": "^7.29.0",
+    "@babel/node": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "@babel/preset-react": "^7.28.5",
+    "esbuild": "^0.27.4",
+    "nodemon": "^3.1.14"
+  }
+}
